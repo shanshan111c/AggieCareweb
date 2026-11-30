@@ -1,6 +1,6 @@
 /* AggieCare service worker for the GitHub Pages project path. */
 const PREFIX = "/AggieCareweb/";
-const CACHE = "aggie-care-github-pages-v23";
+const CACHE = "aggie-care-github-pages-v24";
 const SHELL = PREFIX + "index.html";
 const CORE = [SHELL, PREFIX + "manifest.webmanifest", PREFIX + "icon-192.png", PREFIX + "icon-512.png", PREFIX + "apple-touch-icon.png", PREFIX + "campus-map-2021-22.jpg", PREFIX + "test-poster-1.jpeg"];
 
@@ -27,7 +27,7 @@ self.addEventListener("fetch", event => {
     return;
   }
   if (request.destination === "script" || request.destination === "style") {
-    event.respondWith(fetch(request).then(async response => {
+    event.respondWith(fetch(request,{cache:"no-cache"}).then(async response => {
       if (response.ok) {const cache = await caches.open(CACHE); await cache.put(request, response.clone()); await trim(cache);}
       return response;
     }).catch(() => caches.match(request)));
